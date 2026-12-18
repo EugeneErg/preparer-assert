@@ -1,0 +1,36 @@
+{
+    "name": "eugeneerg/preparer-assert",
+    "description": "Rows of eugeneerg/preparer as objects, built and checked by eugene-erg/assert",
+    "license": "MIT",
+    "type": "library",
+    "keywords": ["sql", "hydration", "dto", "validation", "preparer", "assert"],
+    "homepage": "https://github.com/EugeneErg/preparer-assert",
+    "authors": [
+        {
+            "name": "EugeneErg",
+            "homepage": "https://github.com/EugeneErg"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "eugene-erg/assert": "^0.20",
+        "eugeneerg/preparer": "^0.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.3.7",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "EugeneErg\\PreparerAssert\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
