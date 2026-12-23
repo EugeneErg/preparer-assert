@@ -1,6 +1,6 @@
 # eugeneerg/preparer-assert
 
-Rows of [eugeneerg/preparer](https://github.com/EugeneErg/Preparer) as objects, built and checked by [eugene-erg/assert](https://github.com/EugeneErg/Assert).
+Rows of [eugeneerg/preparer](https://github.com/EugeneErg/Preparer), run by [eugeneerg/preparer-pdo](https://github.com/EugeneErg/preparer-pdo), as objects, built and checked by [eugene-erg/assert](https://github.com/EugeneErg/Assert).
 
 ```bash
 composer require eugeneerg/preparer-assert
@@ -10,7 +10,7 @@ PHP 8.3+ (Assert's requirement; Preparer itself runs on 8.2).
 
 ```php
 use EugeneErg\Assert\Attributes as A;
-use EugeneErg\Preparer\Database\Connection;
+use EugeneErg\PreparerPdo\Connection;
 use EugeneErg\PreparerAssert\AssertRowMapper;
 
 final readonly class Account
@@ -26,7 +26,7 @@ final readonly class Account
 }
 
 $db = new Connection($pdo, mapper: new AssertRowMapper());
-$accounts = $db->fetchAll($query, [], Account::class);  // list<Account>, or ValidationException
+$accounts = $db->fetchAll($query, class: Account::class);  // list<Account>, or ValidationException
 ```
 
 - The keys are the column aliases of the query; `#[From]` and `#[Keys]` of Assert rename them.

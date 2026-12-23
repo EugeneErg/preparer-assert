@@ -13,8 +13,8 @@
     ],
     "require": {
         "php": "^8.3",
-        "eugene-erg/assert": "^0.20",
-        "eugeneerg/preparer": "^0.2"
+        "eugene-erg/assert": "^1.5",
+        "eugeneerg/preparer-pdo": "^0.1"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.3.7",

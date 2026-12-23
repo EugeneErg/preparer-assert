@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\Integration;
 
 use DateTimeImmutable;
-use EugeneErg\Preparer\Database\Connection;
+use EugeneErg\PreparerPdo\Connection;
 use EugeneErg\Preparer\Source\Table;
 use EugeneErg\Preparer\Sql;
 use EugeneErg\PreparerAssert\AssertRowMapper;
@@ -57,7 +57,7 @@ abstract class DatabaseTestCase extends TestCase
                 new Account(1, 'Ann', true, '12.50', new DateTimeImmutable('2026-03-15 10:20:30')),
                 new Account(2, 'Bob', false, '0.00', new DateTimeImmutable('2026-04-01 00:00:00')),
             ],
-            $db->fetchAll($query, [], Account::class),
+            $db->fetchAll($query, class: Account::class),
         );
     }
 }
