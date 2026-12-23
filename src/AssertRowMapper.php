@@ -7,14 +7,14 @@ namespace EugeneErg\PreparerAssert;
 use Closure;
 use EugeneErg\Assert\Assert;
 use EugeneErg\Assert\ValidationException;
-use EugeneErg\Preparer\Database\RowMapper;
+use EugeneErg\PreparerPdo\RowMapper;
 
 /**
  * Rows as objects: Assert::hydrate() checks a row against the attributes of the class and builds it.
  * Keys are the column aliases of the query; #[From] and #[Keys] of Assert rename them.
  *
  *     $db = new Connection($pdo, mapper: new AssertRowMapper());
- *     $orders = $db->fetchAll($query, [], Order::class);    // list<Order>, or ValidationException
+ *     $orders = $db->fetchAll($query, class: Order::class);    // list<Order>, or ValidationException
  *
  * The values already have their PHP types (int, numeric as string, bool, DateTimeImmutable), so a row
  * that does not fit the class means the query and the class disagree — that is what Assert reports.
