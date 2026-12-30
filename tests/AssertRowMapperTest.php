@@ -11,6 +11,9 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Tests\Fixtures\Account;
+use Tests\Fixtures\Customer;
+use Tests\Fixtures\Line;
+use Tests\Fixtures\Order;
 
 final class AssertRowMapperTest extends TestCase
 {
@@ -24,6 +27,14 @@ final class AssertRowMapperTest extends TestCase
         );
 
         self::assertEquals(new Account(1, 'Ann', true, '12.50', $joined), $account);
+    }
+
+    #[TestDox('An array inside a row becomes an object, a list of rows — a list of objects')]
+    public function testNested(): void
+    {
+        $order = (new AssertRowMapper())->map(['id' => 1, 'customer' => ['name' => 'Ann'], 'lines' => [['id' => 5, 'price' => '2.50']]], Order::class);
+
+        self::assertEquals(new Order(1, new Customer('Ann'), [new Line(5, '2.50')]), $order);
     }
 
     #[TestDox('A row that does not fit the class: the violations of Assert, not a TypeError')]

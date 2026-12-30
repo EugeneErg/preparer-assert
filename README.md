@@ -29,6 +29,29 @@ $db = new Connection($pdo, mapper: new AssertRowMapper());
 $accounts = $db->fetchAll($query, class: Account::class);  // list<Account>, or ValidationException
 ```
 
+## Objects inside objects
+
+[Arrays and lists of rows inside a row](https://github.com/EugeneErg/Preparer/blob/master/docs/nested.md) become objects too:
+
+```php
+final readonly class Order
+{
+    /** @param list<Line> $lines */
+    public function __construct(public int $id, public Customer $customer, #[A\Each(Line::class)] public array $lines)
+    {
+    }
+}
+
+$query = $rows->select([
+    'id' => $orders->id,
+    'customer' => ['name' => $users->name],
+    'lines' => $own->list(['id' => $items->id, 'price' => $items->price]),
+]);
+$orders = $db->fetchAll($query, class: Order::class);
+```
+
+## Rules
+
 - The keys are the column aliases of the query; `#[From]` and `#[Keys]` of Assert rename them.
 - Values already have their PHP types (Preparer types rows by the columns of the query), so a row that does not fit the class means the query and the class disagree: Assert reports it as violations, not a `TypeError`.
 - Your own exception: `new AssertRowMapper(fn (array $violations) => new AccountRejected($violations))`, as `Assert::hydrate()` takes it.
